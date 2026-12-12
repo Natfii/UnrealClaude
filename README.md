@@ -4,8 +4,8 @@ Bring Claude Code into the place where your Unreal projects take shape.
 
 UnrealClaude is an Unreal Engine editor plugin that pairs a native chat panel
 with an MCP server, so you can ask questions about your project and work with
-its assets and editor tools without leaving the editor. It is a community-
-maintained fork of the original UnrealClaude project.
+its assets and editor tools without leaving the editor. This repository is a
+community-maintained fork of [naftili/UnrealClaude](https://github.com/naftili/UnrealClaude).
 
 > **Engine support:** Unreal Engine 5.7. The plugin descriptor currently targets
 > UE 5.7; other engine versions have not been validated.
