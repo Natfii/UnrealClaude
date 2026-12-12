@@ -1,7 +1,6 @@
 # Phase 9: Automated build check for the UnrealClaude plugin.
-# Requires a self-hosted runner with Unreal Engine 5.7 installed and the
-# UE_ROOT repository variable (or environment) set. Ubuntu-latest has no UE,
-# so the job fails fast when UE is missing rather than reporting a false green.
+# Requires a self-hosted Linux runner labeled "ue57" with Unreal Engine 5.7
+# installed and the UE_ROOT repository variable (or environment) set.
 
 name: Build Plugin
 
@@ -13,11 +12,9 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, ue57]
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Check for Unreal Engine
         id: ue

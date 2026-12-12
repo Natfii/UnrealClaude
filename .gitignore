@@ -24,10 +24,8 @@ Tutorials/
 *.sdf
 *.cachefile
 
-# Node.js (for MCP bridge)
-# Ignore node_modules everywhere EXCEPT the mcp-bridge (needed for distribution)
+# Node.js
 node_modules/
-!UnrealClaude/Resources/mcp-bridge/node_modules/
 npm-debug.log
 yarn-error.log
 # Keep package-lock.json for reproducible builds

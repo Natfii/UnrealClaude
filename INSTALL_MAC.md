@@ -42,51 +42,19 @@ claude
 
 This opens a browser window to sign in with your Claude account. Once authenticated, you can close the terminal session.
 
-## Step 3: Install the Plugin
-
-### Prebuilt (recommended)
-
-1. Download `UnrealClaude-Mac-v1.2.2.zip` from the [Releases page](https://github.com/Natfii/UnrealClaude/releases)
-2. Unzip it — you should see a folder called `UnrealClaude`
-3. Copy the `UnrealClaude` folder into your project's `Plugins` directory:
-
-```
-YourProject/
-  Plugins/
-    UnrealClaude/      <-- put it here
-      Binaries/
-      Resources/
-      Source/
-      UnrealClaude.uplugin
-```
-
-4. Install the MCP bridge dependencies:
+## Step 3: Build and Install the Plugin
 
 ```bash
-cd YourProject/Plugins/UnrealClaude/Resources/mcp-bridge
-npm install
-```
-
-### From source (if you prefer to build yourself)
-
-```bash
-# Clone the repo (includes the MCP bridge submodule)
-git clone --recurse-submodules https://github.com/Natfii/UnrealClaude.git
-cd UnrealClaude
-
-# Install MCP bridge dependencies
-cd UnrealClaude/Resources/mcp-bridge
-npm install
-cd ../../..
+# Clone the repo (the MCP bridge source is included)
+git clone https://github.com/Apollo-dev-ops/Unreal-Claude-Mcp-.git
+cd Unreal-Claude-Mcp-
 
 # Build (replace with your UE 5.7 path)
-/Users/Shared/Epic\ Games/UE_5.7/Engine/Build/BatchFiles/RunUAT.sh BuildPlugin \
-  -Plugin="$(pwd)/UnrealClaude/UnrealClaude.uplugin" \
-  -Package="$(pwd)/BuiltPlugin" \
-  -TargetPlatforms=Mac 
+./Scripts/BuildPlugin.sh "/Users/Shared/Epic Games/UE_5.7"
 
 # Copy to your project
-cp -R BuiltPlugin YourProject/Plugins/UnrealClaude
+mkdir -p YourProject/Plugins
+cp -R /tmp/UnrealClaude-Build YourProject/Plugins/UnrealClaude
 ```
 
 ## Step 4: Launch

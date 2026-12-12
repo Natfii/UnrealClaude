@@ -64,16 +64,16 @@ Linux users must compile the plugin from source (no prebuilt binaries are provid
 ```bash
 # Replace with your UE 5.7 install path
 UE_ROOT=/path/to/UnrealEngine
+./Scripts/BuildPlugin.sh "$UE_ROOT"
 
-$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh BuildPlugin \
-  -Plugin="$(pwd)/UnrealClaude/UnrealClaude.uplugin" \
-  -Package="$(pwd)/BuiltPlugin" \
-  -TargetPlatforms=Linux
+# Install the packaged plugin in your project
+mkdir -p YourProject/Plugins
+cp -R /tmp/UnrealClaude-Build YourProject/Plugins/UnrealClaude
 ```
 
 ## MCP Bridge Setup
 
-The MCP bridge is a git submodule and requires Node.js >= 18.0.0:
+The MCP bridge is included in the repository and requires Node.js >= 18.0.0:
 
 ```bash
 # Install Node.js (Fedora)
@@ -81,9 +81,6 @@ sudo dnf install -y nodejs npm
 
 # Verify version
 node --version  # must be >= 18.0.0
-
-# Initialize the submodule (if you cloned without --recurse-submodules)
-git submodule update --init
 
 # Install bridge dependencies
 cd UnrealClaude/Resources/mcp-bridge

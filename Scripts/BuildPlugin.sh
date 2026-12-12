@@ -32,11 +32,31 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_DIR="$(cd "$SCRIPT_DIR/../UnrealClaude" && pwd)"
 PLUGIN_FILE="$PLUGIN_DIR/UnrealClaude.uplugin"
+BRIDGE_DIR="$PLUGIN_DIR/Resources/mcp-bridge"
 
 if [[ ! -f "$PLUGIN_FILE" ]]; then
   echo "ERROR: Plugin descriptor not found at $PLUGIN_FILE"
   exit 1
 fi
+
+if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+  echo "ERROR: Node.js 18+ and npm are required to install MCP bridge dependencies."
+  exit 1
+fi
+
+NODE_MAJOR="$(node -p 'Number(process.versions.node.split(".")[0])')"
+if (( NODE_MAJOR < 18 )); then
+  echo "ERROR: Node.js 18 or newer is required (found $(node --version))."
+  exit 1
+fi
+
+if [[ ! -f "$BRIDGE_DIR/package-lock.json" ]]; then
+  echo "ERROR: MCP bridge package-lock.json not found at $BRIDGE_DIR"
+  exit 1
+fi
+
+echo "Installing MCP bridge production dependencies..."
+npm --prefix "$BRIDGE_DIR" ci --omit=dev
 
 echo "Building UnrealClaude plugin..."
 echo "  Engine : $UE_ROOT"
