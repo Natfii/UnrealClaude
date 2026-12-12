@@ -1,0 +1,39 @@
+{
+	"FileVersion": 3,
+	"Version": 13,
+	"VersionName": "1.5.1",
+	"FriendlyName": "Unreal Claude",
+	"Description": "Claude Code CLI integration for Unreal Engine 5.7 (current support). Get AI coding assistance with built-in UE5.7 documentation context directly in the editor. Other engine versions are not yet validated.",
+	"Category": "Editor",
+	"CreatedBy": "Natali Caggiano",
+	"CreatedByURL": "https://github.com/Natfii",
+	"DocsURL": "https://github.com/Natfii/UnrealClaude",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/Natfii/UnrealClaude/issues",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"EnabledByDefault": true,
+	"EngineVersion": "5.7.0",
+	"SupportedTargetPlatforms": [ "Win64", "Linux", "Mac" ],
+	"Modules": [
+		{
+			"Name": "UnrealClaude",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit",
+			"PlatformAllowList": [ "Win64", "Linux", "Mac" ]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true,
+			"Optional": false
+		},
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		}
+	]
+}

@@ -1,0 +1,41 @@
+# Phase 9: Automated build check for the UnrealClaude plugin.
+# Requires a self-hosted runner with Unreal Engine 5.7 installed and the
+# UE_ROOT repository variable (or environment) set. Ubuntu-latest has no UE,
+# so the job fails fast when UE is missing rather than reporting a false green.
+
+name: Build Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check for Unreal Engine
+        id: ue
+        run: |
+          if [[ -n "${{ vars.UE_ROOT }}" && -d "${{ vars.UE_ROOT }}" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "UE_ROOT=${{ vars.UE_ROOT }}" >> "$GITHUB_ENV"
+          elif [[ -n "$UE_ROOT" && -d "$UE_ROOT" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "UE_ROOT=$UE_ROOT" >> "$GITHUB_ENV"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::error::Unreal Engine not available. Set the UE_ROOT repository variable (or env) to a valid UE 5.7 install path, and use a self-hosted runner that has UE installed. This job intentionally fails when UE is missing."
+            exit 1
+          fi
+
+      - name: Build plugin
+        if: steps.ue.outputs.found == 'true'
+        run: |
+          chmod +x Scripts/BuildPlugin.sh
+          ./Scripts/BuildPlugin.sh "$UE_ROOT"

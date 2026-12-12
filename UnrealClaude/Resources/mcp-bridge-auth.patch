@@ -1,0 +1,27 @@
+# UnrealClaude MCP bridge authentication integration
+#
+# The plugin now generates a per-editor-session bearer token and passes it to
+# the bridge as UNREAL_MCP_TOKEN. Apply the following logical changes to the
+# upstream Natfii/ue5-mcp-bridge submodule.
+#
+# lib.js signatures:
+#   fetchUnrealTools(baseUrl, timeoutMs, authToken = "")
+#   executeUnrealTool(baseUrl, timeoutMs, toolName, args, authToken = "")
+#   checkUnrealConnection(baseUrl, timeoutMs, authToken = "")
+#
+# Add:
+#   function authHeaders(authToken) {
+#     return authToken ? { Authorization: `Bearer ${authToken}` } : {};
+#   }
+#
+# Merge authHeaders(authToken) into every fetch request's headers.
+# For executeUnrealToolAsync, accept options.authToken and pass the token to
+# task_submit, task_status and task_result requests.
+#
+# index.js CONFIG:
+#   authToken: process.env.UNREAL_MCP_TOKEN || "",
+#
+# Update wrapper calls to pass CONFIG.authToken. For async calls include:
+#   authToken: CONFIG.authToken
+#
+# Never log the token. Never commit the generated token.
