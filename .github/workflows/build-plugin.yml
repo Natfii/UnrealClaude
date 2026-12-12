@@ -1,14 +1,13 @@
 # Phase 9: Automated build check for the UnrealClaude plugin.
 # Requires a self-hosted Linux runner labeled "ue57" with Unreal Engine 5.7
 # installed and the UE_ROOT repository variable (or environment) set.
+# Deliberately excludes pull_request: this job executes code on a persistent runner.
 
 name: Build Plugin
 
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-  workflow_dispatch:
 
 jobs:
   build:

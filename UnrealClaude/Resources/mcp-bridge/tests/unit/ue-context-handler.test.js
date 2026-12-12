@@ -272,6 +272,24 @@ describe("resolveProjectContextRequest", () => {
     expect(res.content[0].text).toContain("EchoOfAshes");
   });
 
+  it("sends the bearer token when requesting project context", async () => {
+    let requestOptions;
+    const fetchImpl = async (_url, options) => {
+      requestOptions = options;
+      return {
+        ok: true,
+        json: async () => ({ context: "Project context", success: true }),
+      };
+    };
+    await resolveProjectContextRequest({
+      ...baseDeps,
+      checkConnection: connected,
+      fetchImpl,
+      authToken: "test-token",
+    });
+    expect(requestOptions.headers.Authorization).toBe("Bearer test-token");
+  });
+
   it("falls back when the editor returns an empty context", async () => {
     const fetchImpl = async () => ({ ok: true, json: async () => ({ context: "", success: true }) });
     const res = await resolveProjectContextRequest({ ...baseDeps, checkConnection: connected, fetchImpl });

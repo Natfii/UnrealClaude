@@ -238,6 +238,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       fetchImpl: fetch,
       url: CONFIG.unrealMcpUrl,
       timeoutMs: CONFIG.requestTimeoutMs,
+      authToken: CONFIG.authToken,
     });
     log.info("Project context resolved", { isError: !!response.isError });
     return response;

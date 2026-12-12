@@ -1,0 +1,23 @@
+name: MCP Bridge Tests
+
+on:
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: UnrealClaude/Resources/mcp-bridge/package-lock.json
+      - run: npm ci
+        working-directory: UnrealClaude/Resources/mcp-bridge
+      - run: npm test -- --reporter=dot
+        working-directory: UnrealClaude/Resources/mcp-bridge

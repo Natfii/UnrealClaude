@@ -55,9 +55,10 @@ For platform-specific setup, see [Linux installation](INSTALL_LINUX.md) and
 [macOS installation](INSTALL_MAC.md). The build script requires Unreal
 Engine's `Engine/Build/BatchFiles/RunUAT.sh`, Node.js 18+, and npm.
 
-The GitHub build workflow requires a self-hosted Linux runner labeled `ue57`
-with Unreal Engine 5.7 installed and `UE_ROOT` configured. GitHub-hosted
-Ubuntu runners do not include Unreal Engine.
+Pull requests run the bridge tests on an isolated GitHub-hosted runner. The
+full plugin build runs only after pushes to `main` or `master` and requires a
+self-hosted Linux runner labeled `ue57`, with Unreal Engine 5.7 installed and
+`UE_ROOT` configured.
 
 ## First launch
 
@@ -71,6 +72,10 @@ Ubuntu runners do not include Unreal Engine.
 Script execution and console operations can affect project files or editor
 state. Keep their permission controls enabled unless you intentionally trust
 the workflow and environment.
+
+The Unreal HTTP server currently listens on all interfaces and relies on its
+session bearer token for access control. Firewall its port on shared or
+multi-user machines, and do not expose it to untrusted networks.
 
 ## Project status
 

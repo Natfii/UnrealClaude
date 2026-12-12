@@ -142,9 +142,10 @@ export function resolveUeContextRequest(args, {
  * @param {typeof fetch} deps.fetchImpl - fetch implementation (injected for testability)
  * @param {string} deps.url - base Unreal MCP URL (no trailing slash)
  * @param {number} deps.timeoutMs - per-request timeout in milliseconds
+ * @param {string} deps.authToken - bearer token issued by the Unreal plugin
  * @returns {Promise<object>} MCP response { content: [{type, text}], isError? }
  */
-export async function resolveProjectContextRequest({ checkConnection, fetchImpl, url, timeoutMs }) {
+export async function resolveProjectContextRequest({ checkConnection, fetchImpl, url, timeoutMs, authToken }) {
   const status = await checkConnection();
   if (!status.connected) {
     return {
@@ -155,6 +156,7 @@ export async function resolveProjectContextRequest({ checkConnection, fetchImpl,
 
   try {
     const response = await fetchImpl(`${url}/mcp/project_context`, {
+      headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) {
